@@ -13,6 +13,7 @@ dist/
 # Environment
 .env
 .env.*
+!.env.example
 
 # IDE
 .vscode/
@@ -28,3 +29,13 @@ Thumbs.db
 htmlcov/
 .coverage
 coverage.xml
+
+# Logs
+*.log
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Alembic
+migrations/versions/__pycache__/

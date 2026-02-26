@@ -11,7 +11,6 @@ class AppSettings(BaseSettings):
     UVICORN_WORKERS: int = 1
     LOG_LEVEL: str = "INFO"
 
-    REDIS_URL: str = "redis://localhost:6379/0"
     CELERY_BROKER_URL: str = "redis://localhost:6379/1"
     CELERY_RESULT_BACKEND: str = "redis://localhost:6379/2"
 

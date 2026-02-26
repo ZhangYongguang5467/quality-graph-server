@@ -15,6 +15,7 @@ logger = getLogger(__name__)
 from app.api.v1.health import router as health_router
 from app.config.settings import settings
 from app.database.database_setup import engine
+from app.database.redis_setup import redis_pool
 from app.exceptions import register_exception_handlers
 from app.middleware.log_requests import log_requests
 
@@ -27,6 +28,8 @@ async def lifespan(application: FastAPI):
     logger.info(f"Environment: {settings.app.APP_ENV}")
     yield
     logger.info("Shutting down the application")
+    await redis_pool.aclose()
+    logger.info("Redis connection pool closed")
     await engine.dispose()
     logger.info("Database engine disposed")
 

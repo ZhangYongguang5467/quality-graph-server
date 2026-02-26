@@ -1,5 +1,6 @@
 from app.config.settings_app import AppSettings
 from app.config.settings_database import DatabaseSettings
+from app.config.settings_redis import RedisSettings
 
 
 class Settings:
@@ -8,6 +9,7 @@ class Settings:
     def __init__(self) -> None:
         self.app = AppSettings()
         self.database = DatabaseSettings()
+        self.redis = RedisSettings()
 
 
 settings = Settings()

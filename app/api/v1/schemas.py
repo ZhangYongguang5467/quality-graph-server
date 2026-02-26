@@ -7,3 +7,5 @@ class HealthCheckResponse(BaseModel):
     status: str
     service: str
     version: str
+    database: str
+    redis: str

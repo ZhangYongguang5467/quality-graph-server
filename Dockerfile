@@ -11,7 +11,9 @@ WORKDIR /app
 RUN pip install --no-cache-dir -U pip pipenv
 
 COPY Pipfile Pipfile.lock* ./
-RUN pipenv install --deploy --ignore-pipfile --system
+RUN pipenv lock && \
+    pipenv requirements > requirements.txt && \
+    pip install --no-cache-dir -r requirements.txt
 
 COPY . /app
 

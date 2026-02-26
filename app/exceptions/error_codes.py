@@ -1,0 +1,63 @@
+"""Error code definitions following XXYYZZ format.
+
+XX: Module (10=project, 20=collection, 30=push, 40=stage, 50=rule)
+YY: Feature identifier
+ZZ: Specific error number
+"""
+
+
+class ErrorCode:
+    # General errors (10YYZZ)
+    GENERAL_ERROR = "100000"
+    RESOURCE_NOT_FOUND = "100001"
+
+    # Authentication/Authorization errors (20YYZZ)
+    AUTHENTICATION_ERROR = "200001"
+    AUTHORIZATION_ERROR = "200002"
+
+    # Validation errors (30YYZZ)
+    VALIDATION_ERROR = "300001"
+    REQUIRED_FIELD_MISSING = "300002"
+    INVALID_FIELD_FORMAT = "300003"
+    INVALID_OPERATION = "300004"
+
+    # Database errors (50YYZZ)
+    DATABASE_ERROR = "500001"
+    CANNOT_CREATE = "500002"
+    CANNOT_UPDATE = "500003"
+    CANNOT_DELETE = "500004"
+    DUPLICATE_KEY = "500005"
+
+    # External service errors (60YYZZ)
+    EXTERNAL_SERVICE_ERROR = "600001"
+
+    # System errors (90YYZZ)
+    SYSTEM_ERROR = "900001"
+    UNEXPECTED_ERROR = "900999"
+
+
+class ErrorMessage:
+    """Error messages mapped to error codes."""
+
+    MESSAGES: dict[str, str] = {
+        ErrorCode.GENERAL_ERROR: "General error occurred",
+        ErrorCode.RESOURCE_NOT_FOUND: "Resource not found",
+        ErrorCode.AUTHENTICATION_ERROR: "Authentication failed",
+        ErrorCode.AUTHORIZATION_ERROR: "Permission denied",
+        ErrorCode.VALIDATION_ERROR: "Invalid input data",
+        ErrorCode.REQUIRED_FIELD_MISSING: "Required field is missing",
+        ErrorCode.INVALID_FIELD_FORMAT: "Invalid field format",
+        ErrorCode.INVALID_OPERATION: "Invalid operation",
+        ErrorCode.DATABASE_ERROR: "Database error occurred",
+        ErrorCode.CANNOT_CREATE: "Cannot create data",
+        ErrorCode.CANNOT_UPDATE: "Cannot update data",
+        ErrorCode.CANNOT_DELETE: "Cannot delete data",
+        ErrorCode.DUPLICATE_KEY: "Duplicate key",
+        ErrorCode.EXTERNAL_SERVICE_ERROR: "External service error occurred",
+        ErrorCode.SYSTEM_ERROR: "System error occurred",
+        ErrorCode.UNEXPECTED_ERROR: "Unexpected error occurred",
+    }
+
+    @classmethod
+    def get_message(cls, error_code: str, default: str | None = None) -> str:
+        return cls.MESSAGES.get(error_code, default or "An unknown error occurred")

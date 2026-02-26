@@ -1,0 +1,18 @@
+{
+    "collector_strategies": [
+        {
+            "module": "app.services.strategies.collectors.gitlab_collector",
+            "class": "GitLabCollector",
+            "args": [],
+            "kwargs": {}
+        }
+    ],
+    "pusher_strategies": [
+        {
+            "module": "app.services.strategies.pushers.dingtalk_pusher",
+            "class": "DingTalkPusher",
+            "args": [],
+            "kwargs": {}
+        }
+    ]
+}

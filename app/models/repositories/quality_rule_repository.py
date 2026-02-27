@@ -20,6 +20,12 @@ class QualityRuleRepository(AbstractRepository[QualityRule]):
         result = await self.session.execute(stmt)
         return list(result.scalars().all())
 
+    async def get_all_active_rules(self) -> list[QualityRule]:
+        """Return all active rules regardless of data source."""
+        stmt = select(QualityRule).where(QualityRule.is_active.is_(True))
+        result = await self.session.execute(stmt)
+        return list(result.scalars().all())
+
     async def get_active_rules_by_source_and_stage(
         self, data_source: str, stage_name: str
     ) -> list[QualityRule]:

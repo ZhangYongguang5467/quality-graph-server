@@ -45,7 +45,7 @@ async def _collect_project_async(project_id: str) -> dict[str, str]:
         manager = StageStrategyManager()
         collectors = manager.load_collectors(session)
 
-        rules = await rule_repo.get_active_rules_by_source("gitlab")
+        rules = await rule_repo.get_all_active_rules()
         collected = 0
         for rule in rules:
             for collector in collectors:

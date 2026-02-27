@@ -5,6 +5,12 @@
             "class": "GitLabCollector",
             "args": [],
             "kwargs": {}
+        },
+        {
+            "module": "app.services.strategies.collectors.sonarqube_collector",
+            "class": "SonarQubeCollector",
+            "args": [],
+            "kwargs": {}
         }
     ],
     "pusher_strategies": [

@@ -11,6 +11,12 @@
             "class": "SonarQubeCollector",
             "args": [],
             "kwargs": {}
+        },
+        {
+            "module": "app.services.strategies.collectors.zentao_collector",
+            "class": "ZenTaoCollector",
+            "args": [],
+            "kwargs": {}
         }
     ],
     "pusher_strategies": [

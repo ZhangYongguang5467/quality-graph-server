@@ -41,6 +41,10 @@ class ErrorCode:
     SONARQUBE_PROJECT_NOT_CONFIGURED = "200301"
     SONARQUBE_API_ERROR = "200302"
 
+    # ZenTao errors (2004ZZ)
+    ZENTAO_PROJECT_NOT_CONFIGURED = "200401"
+    ZENTAO_API_ERROR = "200402"
+
     # External service errors (60YYZZ)
     EXTERNAL_SERVICE_ERROR = "600001"
 
@@ -73,6 +77,8 @@ class ErrorMessage:
         ErrorCode.GITLAB_API_ERROR: "GitLab API request failed",
         ErrorCode.SONARQUBE_PROJECT_NOT_CONFIGURED: "SonarQube project key not configured for this project",
         ErrorCode.SONARQUBE_API_ERROR: "SonarQube API request failed",
+        ErrorCode.ZENTAO_PROJECT_NOT_CONFIGURED: "ZenTao project ID not configured for this project",
+        ErrorCode.ZENTAO_API_ERROR: "ZenTao API request failed",
         ErrorCode.EXTERNAL_SERVICE_ERROR: "External service error occurred",
         ErrorCode.SYSTEM_ERROR: "System error occurred",
         ErrorCode.UNEXPECTED_ERROR: "Unexpected error occurred",

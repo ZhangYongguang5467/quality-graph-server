@@ -18,6 +18,8 @@ class AppSettings(BaseSettings):
     GITLAB_TOKEN: str = ""
     SONARQUBE_URL: str = ""
     SONARQUBE_TOKEN: str = ""
+    ZENTAO_URL: str = ""
+    ZENTAO_TOKEN: str = ""
     DINGTALK_WEBHOOK_URL: str = ""
     DINGTALK_SECRET: str = ""
 

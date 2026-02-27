@@ -20,6 +20,8 @@ class AppSettings(BaseSettings):
     SONARQUBE_TOKEN: str = ""
     ZENTAO_URL: str = ""
     ZENTAO_TOKEN: str = ""
+    CONFLUENCE_URL: str = ""
+    CONFLUENCE_TOKEN: str = ""
     DINGTALK_WEBHOOK_URL: str = ""
     DINGTALK_SECRET: str = ""
 

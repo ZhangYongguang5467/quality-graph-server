@@ -45,6 +45,10 @@ class ErrorCode:
     ZENTAO_PROJECT_NOT_CONFIGURED = "200401"
     ZENTAO_API_ERROR = "200402"
 
+    # Confluence errors (2005ZZ)
+    CONFLUENCE_SPACE_NOT_CONFIGURED = "200501"
+    CONFLUENCE_API_ERROR = "200502"
+
     # External service errors (60YYZZ)
     EXTERNAL_SERVICE_ERROR = "600001"
 
@@ -79,6 +83,8 @@ class ErrorMessage:
         ErrorCode.SONARQUBE_API_ERROR: "SonarQube API request failed",
         ErrorCode.ZENTAO_PROJECT_NOT_CONFIGURED: "ZenTao project ID not configured for this project",
         ErrorCode.ZENTAO_API_ERROR: "ZenTao API request failed",
+        ErrorCode.CONFLUENCE_SPACE_NOT_CONFIGURED: "Confluence space key not configured for this project",
+        ErrorCode.CONFLUENCE_API_ERROR: "Confluence API request failed",
         ErrorCode.EXTERNAL_SERVICE_ERROR: "External service error occurred",
         ErrorCode.SYSTEM_ERROR: "System error occurred",
         ErrorCode.UNEXPECTED_ERROR: "Unexpected error occurred",

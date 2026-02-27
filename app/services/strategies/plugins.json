@@ -17,6 +17,12 @@
             "class": "ZenTaoCollector",
             "args": [],
             "kwargs": {}
+        },
+        {
+            "module": "app.services.strategies.collectors.confluence_collector",
+            "class": "ConfluenceCollector",
+            "args": [],
+            "kwargs": {}
         }
     ],
     "pusher_strategies": [

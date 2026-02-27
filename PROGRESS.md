@@ -1,65 +1,118 @@
-# TASK-002 实施进度（待继续）
+# 一期开发进度
 
-## 当前状态
-TASK-002 计划已审批通过，尚未开始编码。
+## 一、基础框架搭建（8/8 ✅）
 
-## Git 分支
-- 当前分支：`develop`
-- 最新提交：`f36957f` feat(TASK-001): add Redis DI and enhance /health endpoint
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-001 | 项目脚手架初始化 | ✅ 完成 | `f36957f` |
+| TASK-002 | 数据库设计与 ORM 模型 | ✅ 完成 | `8cb4493` |
+| TASK-003 | Redis 基础设施 | ✅ 完成 | `ed48f08` |
+| TASK-004 | 认证与权限模块 | ✅ 完成 | `cd9b65c` |
+| TASK-005 | Celery 基础设施 | ✅ 完成 | `8b5d315` |
+| TASK-006 | Docker 化部署 | ✅ 完成 | `7197b0e` |
+| TASK-007 | Pydantic Schema 定义 | ✅ 完成 | `594e5a9` |
+| TASK-008 | 日志与监控基础 | ✅ 完成 | `51fce56` |
 
-## Docker 服务
-明天启动前需要先运行：
-```bash
-docker compose up -d
-```
+## 二、数据采集模块（6/8）
 
-## TASK-002 待实现清单（按顺序）
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-009 | BaseCollector 抽象基类 | ✅ 完成 | `10af507` |
+| TASK-010 | GitLab 采集器 | ✅ 完成 | `cf81cc3` |
+| TASK-011 | SonarQube 采集器 | ✅ 完成 | `2baa74f` |
+| TASK-012 | TesTa 采集器 | ⏭️ 跳过 | 需确认式样 |
+| TASK-013 | 禅道采集器 | ✅ 完成 | `48ccd06` |
+| TASK-014 | Confluence 采集器 | ✅ 完成 | `45e807b` |
+| TASK-015 | 线下数据采集器 | 🔲 未开始 | — |
+| TASK-016 | 采集任务编排 | 🔲 未开始 | — |
 
-### 1. 修改 `app/models/project.py`
-- Project 增加：project_code(unique/indexed), project_type, status(default="active"), milestone_plan(JSON), dingtalk_webhook_url
-- Project 重命名：name→project_name, stage→current_stage
-- ProjectMember 增加：phone, dingtalk_id, UniqueConstraint(project_id, user_name, role)
+## 三、Webhook 端点（0/4）
 
-### 2. 新建 `app/models/project_stage.py`
-- project_id(FK CASCADE), stage_name, status(default="not_started"), entered_at, completed_at
-- UniqueConstraint(project_id, stage_name), Index: idx_ps_project_stage, idx_ps_status
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-017 | Webhook 通用框架 | 🔲 未开始 | — |
+| TASK-018 | GitLab Webhook 端点 | 🔲 未开始 | — |
+| TASK-019 | 禅道 Webhook 端点 | 🔲 未开始 | — |
+| TASK-020 | SonarQube Webhook 端点 | 🔲 未开始 | — |
 
-### 3. 新建 `app/models/quality_rule.py`
-- stage_name, rule_code(unique), rule_name, check_items(JSON), data_source, threshold(JSON), collect_type, description, is_active
-- Index: idx_qr_stage, idx_qr_collect_type
+## 四、阶段状态管理模块（0/3）
 
-### 4. 新建 `app/models/metric_record.py`
-- project_id(FK CASCADE), stage_name, rule_code, metric_data(JSON), source_system, collect_type, collected_at, is_valid
-- Index: idx_mr_project_stage, idx_mr_rule, idx_mr_collected_at
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-021 | 阶段状态机实现 | 🔲 未开始 | — |
+| TASK-022 | 阶段推进与事件发布 | 🔲 未开始 | — |
+| TASK-023 | 阶段缓存与日志 | 🔲 未开始 | — |
 
-### 5. 新建 `app/models/push_log.py`
-- project_id(FK CASCADE), stage_name, push_type, template_code, trigger_type, recipients(JSON), content, status, error_msg, retry_count, pushed_at
-- Index: idx_pl_project_stage, idx_pl_status, idx_pl_pushed_at
+## 五、质量规则引擎模块（0/4）
 
-### 6. 新建 `app/models/stage_change_log.py`
-- project_id(FK CASCADE), from_stage, to_stage, trigger_event, changed_by, changed_at
-- Index: idx_scl_project
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-024 | 规则加载服务 | 🔲 未开始 | — |
+| TASK-025 | 阈值评估引擎 | 🔲 未开始 | — |
+| TASK-026 | 改善建议生成 | 🔲 未开始 | — |
+| TASK-027 | 规则数据初始化 | 🔲 未开始 | — |
 
-### 7. 修改 `app/models/__init__.py` — 导出所有模型
-### 8. 修改 `migrations/env.py` — import app.models
-### 9. 新建 5 个 Repository（project_stage/quality_rule/metric_record/push_log/stage_change_log）
-### 10. 修改 `app/schemas/project.py` — 同步字段
-### 11. 生成 Alembic 迁移并验证建表
+## 六、自适应推送决策模块（0/4）
 
-## 已有模式参考
-- Base/TimestampMixin/UUIDPrimaryKeyMixin 在 `app/models/base.py`
-- AbstractRepository 在 `app/models/repositories/abstract_repository.py`
-- ProjectStage 枚举在 `app/enums/project_stage.py`（6 个阶段）
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-028 | 自动推送决策逻辑 | 🔲 未开始 | — |
+| TASK-029 | 点击触发决策逻辑 | 🔲 未开始 | — |
+| TASK-030 | 推送去重与频率控制 | 🔲 未开始 | — |
+| TASK-031 | 推送对象映射查询 | 🔲 未开始 | — |
 
-## 整体进度
-- ✅ TASK-001 完成（含代码审查修复）
-- ✅ TASK-002 完成（6 个模型 + 5 个 Repository + Schema 同步 + 迁移 a1e77afe3f60）
-- 🔲 TASK-003 ~ TASK-008 未开始
+## 七、钉钉推送模块（0/4）
 
-## 下次启动后待执行
-```bash
-docker compose up -d postgres redis
-pipenv run alembic revision --autogenerate -m "task-002 add domain models"
-# Review migration: check name→project_name and stage→current_stage are ALTER not DROP+ADD
-pipenv run alembic upgrade head
-```
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-032 | 推送器核心实现 | 🔲 未开始 | — |
+| TASK-033 | 推送重试机制 | 🔲 未开始 | — |
+| TASK-034 | 模板渲染引擎 | 🔲 未开始 | — |
+| TASK-035 | 消息模板制作 | 🔲 未开始 | — |
+
+## 八、API 接口开发（0/5）
+
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-036 | 项目管理 API | 🔲 未开始 | — |
+| TASK-037 | 阶段与指标 API | 🔲 未开始 | — |
+| TASK-038 | 推送相关 API | 🔲 未开始 | — |
+| TASK-039 | 线下上传 API | 🔲 未开始 | — |
+| TASK-040 | 基础仪表盘 API | 🔲 未开始 | — |
+
+## 九、测试（0/4）
+
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-041 | 单元测试 | 🔲 未开始 | — |
+| TASK-042 | 集成测试 | 🔲 未开始 | — |
+| TASK-043 | 外部系统联调 | 🔲 未开始 | — |
+| TASK-044 | 钉钉推送联调 | 🔲 未开始 | — |
+
+## 十、部署与文档（0/5）
+
+| TASK | 描述 | 状态 | Commit |
+|------|------|------|--------|
+| TASK-045 | 环境搭建 | 🔲 未开始 | — |
+| TASK-046 | CI/CD 流水线 | 🔲 未开始 | — |
+| TASK-047 | 外部系统配置 | 🔲 未开始 | — |
+| TASK-048 | 接口文档 | 🔲 未开始 | — |
+| TASK-049 | 运维文档 | 🔲 未开始 | — |
+
+---
+
+## 进度汇总
+
+| 模块 | 进度 |
+|------|------|
+| 基础框架搭建 | 8/8 |
+| 数据采集模块 | 6/8 |
+| Webhook 端点 | 0/4 |
+| 阶段状态管理 | 0/3 |
+| 质量规则引擎 | 0/4 |
+| 自适应推送决策 | 0/4 |
+| 钉钉推送模块 | 0/4 |
+| API 接口 | 0/5 |
+| 测试 | 0/4 |
+| 部署与文档 | 0/5 |
+| **合计** | **14/49** |

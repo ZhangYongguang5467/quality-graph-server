@@ -17,6 +17,9 @@ class ProjectCreate(BaseModel):
     milestone_plan: dict | None = None
     dingtalk_webhook_url: str | None = None
     gitlab_project_id: str | None = None
+    sonarqube_project_key: str | None = None
+    zentao_project_id: str | None = None
+    confluence_space_key: str | None = None
 
 
 class ProjectUpdate(BaseModel):
@@ -28,6 +31,10 @@ class ProjectUpdate(BaseModel):
     status: str | None = None
     milestone_plan: dict | None = None
     dingtalk_webhook_url: str | None = None
+    gitlab_project_id: str | None = None
+    sonarqube_project_key: str | None = None
+    zentao_project_id: str | None = None
+    confluence_space_key: str | None = None
 
 
 class ProjectResponse(BaseModel):
@@ -43,6 +50,9 @@ class ProjectResponse(BaseModel):
     milestone_plan: dict | None
     dingtalk_webhook_url: str | None
     gitlab_project_id: str | None
+    sonarqube_project_key: str | None
+    zentao_project_id: str | None
+    confluence_space_key: str | None
     created_at: datetime
     updated_at: datetime
 

@@ -33,6 +33,10 @@ class ErrorCode:
     COLLECT_VALIDATION_FAILED = "200102"
     COLLECT_TRANSFORM_FAILED = "200103"
 
+    # GitLab errors (2002ZZ)
+    GITLAB_PROJECT_NOT_CONFIGURED = "200201"
+    GITLAB_API_ERROR = "200202"
+
     # External service errors (60YYZZ)
     EXTERNAL_SERVICE_ERROR = "600001"
 
@@ -61,6 +65,8 @@ class ErrorMessage:
         ErrorCode.COLLECT_FAILED: "Metric collection failed",
         ErrorCode.COLLECT_VALIDATION_FAILED: "Collected data validation failed",
         ErrorCode.COLLECT_TRANSFORM_FAILED: "Collected data transformation failed",
+        ErrorCode.GITLAB_PROJECT_NOT_CONFIGURED: "GitLab project ID not configured for this project",
+        ErrorCode.GITLAB_API_ERROR: "GitLab API request failed",
         ErrorCode.EXTERNAL_SERVICE_ERROR: "External service error occurred",
         ErrorCode.SYSTEM_ERROR: "System error occurred",
         ErrorCode.UNEXPECTED_ERROR: "Unexpected error occurred",

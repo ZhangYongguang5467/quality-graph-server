@@ -3,6 +3,8 @@ import json
 from logging import getLogger
 from pathlib import Path
 
+from sqlalchemy.ext.asyncio import AsyncSession
+
 logger = getLogger(__name__)
 
 
@@ -31,3 +33,13 @@ class StageStrategyManager:
             elif "function" in entry:
                 strategies.append(getattr(module, entry["function"]))
         return strategies
+
+    def load_collectors(self, session: AsyncSession) -> list:
+        """Load collector strategy instances, passing session to constructors."""
+        collectors = []
+        for entry in self.config.get("collector_strategies", []):
+            module = importlib.import_module(entry["module"])
+            if "class" in entry:
+                cls = getattr(module, entry["class"])
+                collectors.append(cls(session))
+        return collectors

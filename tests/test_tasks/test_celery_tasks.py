@@ -36,32 +36,31 @@ class TestCeleryConfig:
 class TestCollectTasks:
     """Test metrics collection tasks."""
 
-    def test_collect_all_metrics_returns_completed(self) -> None:
-        result = collect_all_metrics()
-        assert result["status"] == "completed"
+    def test_collect_all_metrics_returns_dispatched(self) -> None:
+        with patch(
+            "app.tasks.collect_tasks._collect_all_async",
+            return_value={"status": "dispatched", "project_count": "0"},
+        ):
+            result = collect_all_metrics()
+        assert result["status"] == "dispatched"
 
-    def test_collect_project_metrics_returns_completed(self) -> None:
-        result = collect_project_metrics("proj-1")
-        assert result["status"] == "completed"
+    def test_collect_project_metrics_returns_skipped(self) -> None:
+        with patch(
+            "app.tasks.collect_tasks._collect_project_async",
+            return_value={"status": "skipped", "project_id": "proj-1"},
+        ):
+            result = collect_project_metrics("proj-1")
+        assert result["status"] == "skipped"
         assert result["project_id"] == "proj-1"
 
     def test_collect_project_metrics_retries_on_error(self) -> None:
-        call_count = 0
-
-        def info_side_effect(*args, **kwargs):
-            nonlocal call_count
-            call_count += 1
-            if call_count >= 2:
-                raise RuntimeError("fail")
-
         with (
             patch.object(
                 collect_project_metrics, "retry", side_effect=Exception("retry"),
             ) as mock_retry,
-            patch("app.tasks.collect_tasks.logger") as mock_logger,
+            patch("app.tasks.collect_tasks._collect_project_async", side_effect=RuntimeError("fail")),
             pytest.raises(Exception, match="retry"),
         ):
-            mock_logger.info.side_effect = info_side_effect
             collect_project_metrics("proj-1")
         mock_retry.assert_called_once()
 

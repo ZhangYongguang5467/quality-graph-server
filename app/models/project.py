@@ -29,6 +29,9 @@ class Project(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         String(500), nullable=True
     )
     gitlab_project_id: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    sonarqube_project_key: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    zentao_project_id: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    confluence_space_key: Mapped[str | None] = mapped_column(String(100), nullable=True)
 
 
 class ProjectMember(Base, UUIDPrimaryKeyMixin, TimestampMixin):

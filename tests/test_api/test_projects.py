@@ -35,7 +35,9 @@ def _make_project(**overrides) -> MagicMock:
         id="proj-1", project_name="Test", project_code="TP",
         project_type=None, description=None, current_stage="proposal",
         status="active", milestone_plan=None, dingtalk_webhook_url=None,
-        gitlab_project_id=None, created_at=_NOW, updated_at=_NOW,
+        gitlab_project_id=None, sonarqube_project_key=None,
+        zentao_project_id=None, confluence_space_key=None,
+        created_at=_NOW, updated_at=_NOW,
     )
     defaults.update(overrides)
     return MagicMock(spec=Project, **defaults)

@@ -1,5 +1,7 @@
 """Project request/response schemas."""
 
+from datetime import datetime
+
 from pydantic import BaseModel, Field
 
 from app.enums.project_stage import ProjectStage
@@ -41,7 +43,7 @@ class ProjectResponse(BaseModel):
     milestone_plan: dict | None
     dingtalk_webhook_url: str | None
     gitlab_project_id: str | None
-    created_at: str
-    updated_at: str
+    created_at: datetime
+    updated_at: datetime
 
     model_config = {"from_attributes": True}

@@ -14,6 +14,7 @@ logger = getLogger(__name__)
 
 from app.api.v1.auth import router as auth_router
 from app.api.v1.health import router as health_router
+from app.api.v1.projects import router as projects_router
 from app.config.settings import settings
 from app.database.database_setup import engine
 from app.database.redis_setup import redis_pool
@@ -61,3 +62,4 @@ register_exception_handlers(app)
 # Routers
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(auth_router, prefix="/api/v1")
+app.include_router(projects_router, prefix="/api/v1")

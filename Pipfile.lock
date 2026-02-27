@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "1ab58e1bb4ff24ea76b81f9d7aa9836aac18f6b93553f250138cf71adcd19001"
+            "sha256": "ee351979fcd3690eb068a1146fd86edea96555fc02599dbbdfb72b58b89b86b3"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -838,6 +838,15 @@
             ],
             "markers": "python_version >= '3.9'",
             "version": "==3.5.0"
+        },
+        "python-json-logger": {
+            "hashes": [
+                "sha256:af09c9daf6a813aa4cc7180395f50f2a9e5fa056034c9953aec92e381c5ba1e2",
+                "sha256:f58e68eb46e1faed27e0f574a55a0455eecd7b8a5b88b85a784519ba3cff047f"
+            ],
+            "index": "pypi",
+            "markers": "python_version >= '3.8'",
+            "version": "==4.0.0"
         },
         "pyyaml": {
             "hashes": [

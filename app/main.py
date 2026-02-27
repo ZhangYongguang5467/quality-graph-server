@@ -12,6 +12,7 @@ logging_conf_path = os.path.join(os.path.dirname(__file__), "logging.conf")
 logging_config.fileConfig(logging_conf_path)
 logger = getLogger(__name__)
 
+from app.api.v1.auth import router as auth_router
 from app.api.v1.health import router as health_router
 from app.config.settings import settings
 from app.database.database_setup import engine
@@ -59,3 +60,4 @@ register_exception_handlers(app)
 
 # Routers
 app.include_router(health_router, prefix="/api/v1")
+app.include_router(auth_router, prefix="/api/v1")

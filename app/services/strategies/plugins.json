@@ -23,6 +23,12 @@
             "class": "ConfluenceCollector",
             "args": [],
             "kwargs": {}
+        },
+        {
+            "module": "app.services.strategies.collectors.offline_collector",
+            "class": "OfflineCollector",
+            "args": [],
+            "kwargs": {}
         }
     ],
     "pusher_strategies": [

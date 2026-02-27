@@ -44,14 +44,23 @@ class TestCollectTasks:
             result = collect_all_metrics()
         assert result["status"] == "dispatched"
 
-    def test_collect_project_metrics_returns_skipped(self) -> None:
+    def test_collect_project_metrics_returns_completed(self) -> None:
         with patch(
             "app.tasks.collect_tasks._collect_project_async",
-            return_value={"status": "skipped", "project_id": "proj-1"},
+            return_value={
+                "status": "completed",
+                "project_id": "proj-1",
+                "stage_name": "dev_test",
+                "total": "2",
+                "succeeded": "2",
+                "failed": "0",
+                "skipped": "0",
+            },
         ):
             result = collect_project_metrics("proj-1")
-        assert result["status"] == "skipped"
+        assert result["status"] == "completed"
         assert result["project_id"] == "proj-1"
+        assert result["succeeded"] == "2"
 
     def test_collect_project_metrics_retries_on_error(self) -> None:
         with (

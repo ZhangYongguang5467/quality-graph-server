@@ -28,43 +28,24 @@ async def _collect_all_async() -> dict[str, str]:
 
 
 async def _collect_project_async(project_id: str) -> dict[str, str]:
-    """Load rules and collectors, run collection for a single project."""
+    """Delegate collection to CollectionService."""
     from app.database.database_setup import async_session_factory
-    from app.models.repositories.project_repository import ProjectRepository
-    from app.models.repositories.quality_rule_repository import QualityRuleRepository
-    from app.services.stage_strategy_manager import StageStrategyManager
+    from app.services.collection_service import CollectionService
 
     async with async_session_factory() as session:
-        project_repo = ProjectRepository(session)
-        project = await project_repo.get_by_id(project_id)
-        if not project:
-            logger.warning(f"Project {project_id} not found, skipping")
-            return {"status": "skipped", "project_id": project_id}
+        service = CollectionService(session)
+        summary = await service.collect_project(project_id)
 
-        rule_repo = QualityRuleRepository(session)
-        manager = StageStrategyManager()
-        collectors = manager.load_collectors(session)
+    return {
+        "status": "completed" if summary.failed == 0 and summary.skipped == 0 else "completed_with_issues",
+        "project_id": summary.project_id,
+        "stage_name": summary.stage_name,
+        "total": str(summary.total),
+        "succeeded": str(summary.succeeded),
+        "failed": str(summary.failed),
+        "skipped": str(summary.skipped),
+    }
 
-        rules = await rule_repo.get_all_active_rules()
-        collected = 0
-        for rule in rules:
-            for collector in collectors:
-                if collector.source_system == rule.data_source:
-                    try:
-                        await collector.execute(
-                            project_id, project.current_stage, rule.rule_code
-                        )
-                        collected += 1
-                    except Exception as exc:
-                        logger.error(
-                            f"Collection failed for project={project_id} "
-                            f"rule={rule.rule_code}: {exc}"
-                        )
-
-        await session.commit()
-
-    logger.info(f"Collected {collected} metrics for project {project_id}")
-    return {"status": "completed", "project_id": project_id, "collected": str(collected)}
 
 
 @celery_app.task(
